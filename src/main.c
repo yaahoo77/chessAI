@@ -1,10 +1,6 @@
 #include <stdio.h>
-#include "raylib.h"
-int main(void) {
-    InitWindow(560, 560, "Chess");
-    SetTargetFPS(60);
-    Color light  = { 235, 236, 208, 255 };
-    Color dark = { 115, 149, 82, 255 };
+#include <raylib.h>
+
     typedef enum pieces {
         Empty,
         Pawn,
@@ -19,10 +15,19 @@ int main(void) {
         Black = -1
     };
 
-    struct Figura {
+    typedef struct{
         char pieces;
         int color;
-    };
+    } Piece;
+
+int main(void) {
+    InitWindow(560, 560, "Chess");
+    SetTargetFPS(60);
+    Color light  = { 235, 236, 208, 255 };
+    Color dark = { 115, 149, 82, 255 };
+
+    
+
     while (!WindowShouldClose()) {
         BeginDrawing();
                 // This is a script for generating a chessboard.
@@ -39,6 +44,25 @@ int main(void) {
                         }
                     }
         EndDrawing();
+    Piece chessboard[8][8] = { 0 };
+    // Pawns for White and Black
+    
+    for (int pawns = 0; pawns < 8; pawns++) {
+        chessboard[1][pawns] = (Piece){ Pawn, Black };
+        chessboard[6][pawns] = (Piece){ Pawn, White };
+        if (pawns == 7) {
+            break;
+        }
+        printf("%d", pawns);
+    };
+
+    // White (without Pawns)
+
+
+
+
+
+    // Black (without Pawns)
     }
     CloseWindow();
     return 0;
