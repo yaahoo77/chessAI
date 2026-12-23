@@ -49,77 +49,86 @@ int main(void) {
     piecetype order[] = { Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook };
 
     // Pawns for White and Black
-    for (int pawns = 0; pawns < 8; pawns++) {
-        chessboard[1][pawns] = (piece){ Pawn, Black };
-        chessboard[6][pawns] = (piece){ Pawn, White };
+    for (int col = 0; col < 8; col++) {
+        chessboard[1][col] = (piece){ Pawn, Black };
+        chessboard[6][col] = (piece){ Pawn, White };
     };
 
     // All of the pieces (without Pawns!)
-    for (int all = 0; all < 8; all++) {
-        chessboard[0][all] = (piece){ order[all], Black };
-        chessboard[7][all] = (piece){ order[all], White };
+    for (int col = 0; col < 8; col++) {
+        chessboard[0][col] = (piece){ order[col], Black };
+        chessboard[7][col] = (piece){ order[col], White };
     };
 
+
     while (!WindowShouldClose()) {
+        Vector2 marked = GetMousePosition();
+        int mouseCol = marked.x / 70;
+        int mouseRow = marked.y / 70;
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) == true) {
+            printf("Row: %d Column: %d\n", mouseRow, mouseCol);
+        };  
+        
+
+        // This is a script  for generating a chessboard.
         BeginDrawing();
-                // This is a script for generating a chessboard.
-                    for (int rows = 0; rows < 8; rows++) {
-                        for (int column = 0; column < 8; column++) {
-                            if ((rows + column) % 2 == 0) 
+                    for (int row = 0; row < 8; row++) {
+                        for (int col = 0; col < 8; col++) {
+                            if ((row + col) % 2 == 0) 
                             {
-                                DrawRectangle(column * 70, rows * 70, 70, 70, light);
+                                DrawRectangle(col * 70, row * 70, 70, 70, light);
                             } 
                             else 
                             {
-                                DrawRectangle(column * 70, rows * 70, 70, 70, dark);
+                                DrawRectangle(col * 70, row * 70, 70, 70, dark);
                             }
-                            // Scanning chessboard for pieces and drawing them.
-                                switch (chessboard[rows][column].piecetype) {
+                            // Scanning chessboard for pieces and drawing thfem.
+                                switch (chessboard[row][col].piecetype) {
                                     case Knight:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_knight, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_knight, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_knight, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_knight, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
                                     case Bishop:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_bishop, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_bishop, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_bishop, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_bishop, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
                                     case Queen:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_queen, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_queen, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_queen, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_queen, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
                                     case Rook:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_rook, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_rook, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_rook, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_rook, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
                                     case King:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_king, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_king, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_king, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_king, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
                                     case Pawn:
-                                        if (chessboard[rows][column].color == Black) {
-                                            DrawTexture(black_pawn, column * 70, rows * 70, WHITE);
+                                        if (chessboard[row][col].color == Black) {
+                                            DrawTexture(black_pawn, col * 70, row * 70, WHITE);
                                         } else {
-                                            DrawTexture(white_pawn, column * 70, rows * 70, WHITE);
+                                            DrawTexture(white_pawn, col * 70, row * 70, WHITE);
                                         }
                                         break;
 
