@@ -1,15 +1,12 @@
 #include <stdio.h>
 #include <raylib.h>
 
-
-
-
 int main(void) {
     InitWindow(560, 560, "Chess");
     SetTargetFPS(60);
     Color light  = { 235, 236, 208, 255 };
     Color dark = { 115, 149, 82, 255 };
-    
+    Color olive = { 80, 110, 50, 255 };
     // Loading black textures
     Texture2D black_bishop = LoadTexture("assets/pieces/black_bishop.png");
     Texture2D black_king   = LoadTexture("assets/pieces/black_king.png");
@@ -40,7 +37,7 @@ int main(void) {
         Black = -1
     } color;
 
-    typedef struct{
+        typedef struct{
         char piecetype;
         int color;
     } piece;
@@ -60,19 +57,34 @@ int main(void) {
         chessboard[7][col] = (piece){ order[col], White };
     };
 
-
+    int selectedCol = -1;
+    int selectedRow = -1;
+    char selectedFigure;
     while (!WindowShouldClose()) {
+        
         Vector2 marked = GetMousePosition();
         int mouseCol = marked.x / 70;
         int mouseRow = marked.y / 70;
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) == true) {
-            printf("Row: %d Column: %d\n", mouseRow, mouseCol);
-        };  
-        
+            if (selectedRow == -1) {
+                if (chessboard[mouseRow][mouseCol].piecetype != Empty) {
+                    selectedCol = mouseCol;
+                    selectedRow = mouseRow;
+                }
+            }
 
-        // This is a script  for generating a chessboard.
+            else {
+                chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
+                chessboard[selectedRow][selectedCol].piecetype = Empty;
+                selectedCol = -1;
+                selectedRow = -1;
+            }
+        };  
+
         BeginDrawing();
+
                     for (int row = 0; row < 8; row++) {
+
                         for (int col = 0; col < 8; col++) {
                             if ((row + col) % 2 == 0) 
                             {
@@ -82,6 +94,8 @@ int main(void) {
                             {
                                 DrawRectangle(col * 70, row * 70, 70, 70, dark);
                             }
+                            DrawRectangleLinesEx((Rectangle) {selectedCol * 70, selectedRow * 70, 70, 70 }, 5.0f, olive);
+
                             // Scanning chessboard for pieces and drawing thfem.
                                 switch (chessboard[row][col].piecetype) {
                                     case Knight:
@@ -133,7 +147,7 @@ int main(void) {
                                         break;
 
                                     default:
-                                        break;
+                                            break;
                                 }
                             }  
                         }
